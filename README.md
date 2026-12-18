@@ -221,7 +221,7 @@ Best of Luck
 ## Repository and submission links
 
 - Working repository: [https://github.com/Sudhanshukumar0007/SSED-ESE-Set-A](https://github.com/Sudhanshukumar0007/SSED-ESE-Set-A) (configured `origin` remote).
-- Required Pull Request to the instructor repository: **Not created**. Create it from the working fork at [https://github.com/atindeRR/SSED-ESE-Set-A](https://github.com/atindeRR/SSED-ESE-Set-A) after pushing these changes. Include your name and roll number in the PR description; these were not supplied.
+- Fork changes are pushed to `main`. Required Pull Request to the instructor repository: **Not created**. Create it from [the working fork](https://github.com/Sudhanshukumar0007/SSED-ESE-Set-A) to [the instructor repository](https://github.com/atindeRR/SSED-ESE-Set-A). Include your name and roll number in the PR description; these were not supplied.
 - Report: [REPORT.docx](REPORT.docx).
 - Machine-readable verification results: [artifacts/test-results.json](artifacts/test-results.json).
 - Live Kubernetes application screenshot: [artifacts/evidence/bookstore-kubernetes.png](artifacts/evidence/bookstore-kubernetes.png).
@@ -257,7 +257,8 @@ The React frontend is served by Nginx and proxies `/api`, `/health`, and `/metri
 | Kubernetes catalogue, order, health and metrics | **PASS** | Verified through `kubectl port-forward` to the bookstore frontend service; health returned OK, seeded catalogue loaded, demo order returned an order ID, and `/metrics` exposed `http_requests_total`. |
 | Prometheus target and PromQL output | **PASS** | Prometheus target `bookstore-backend` was UP through the Kubernetes backend service port-forward. HTTP request-rate and status-code queries returned data. Backend process CPU returned data from `prom-client`. The container cAdvisor metric query returned no series because cAdvisor is not installed. |
 | Grafana dashboard and alert rule | **PASS** | Dashboard provisioned and captured with live series; alert rule `Bookstore HTTP 5xx rate above 5 percent` entered Firing after 18 controlled HTTP 500 responses. |
-| Fork push and Pull Request | **PENDING** | Changes are committed locally. The submitter will push and raise the PR, including name and roll number in its description. |
+| Fork push | **PASS** | Changes pushed to `main` at commit `ad620ee`. |
+| Pull Request to instructor repository | **PENDING** | Not created; include name and roll number when opening it. |
 
 ## Reproduce the verified local deployment
 
@@ -281,4 +282,4 @@ The cluster Prometheus configuration is [prometheus/prometheus.yml](prometheus/p
 - The Kind cluster and kubeconfig are local lab resources; `artifacts/kubeconfig` and downloaded helper binaries are ignored by Git.
 - Local monitoring uses a port-forward to the deployed Kubernetes backend. The separate in-cluster Prometheus/Grafana image transfer was not needed for the verified local monitoring stack.
 - Container-level CPU series need cAdvisor. HPA CPU utilization requires metrics-server; the HPA resource is defined, but this Kind setup did not provide a metrics API.
-- The GitHub push and Pull Request are left for the submitter as requested.
+- The GitHub fork push is complete. The Pull Request to the instructor repository remains for the submitter to create.
