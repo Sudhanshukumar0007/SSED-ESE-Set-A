@@ -13,7 +13,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: bookstore-backend:local
+          image: shadowbyte007/bookstore-backend:1.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - {name: http, containerPort: 3000}
