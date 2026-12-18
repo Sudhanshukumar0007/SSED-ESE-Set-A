@@ -221,7 +221,7 @@ Best of Luck
 ## Repository and submission links
 
 - Working repository: [https://github.com/Sudhanshukumar0007/SSED-ESE-Set-A](https://github.com/Sudhanshukumar0007/SSED-ESE-Set-A) (configured `origin` remote).
-- Fork changes are pushed to `main`. Required Pull Request to the instructor repository: **Not created**. Create it from [the working fork](https://github.com/Sudhanshukumar0007/SSED-ESE-Set-A) to [the instructor repository](https://github.com/atindeRR/SSED-ESE-Set-A). Include your name and roll number in the PR description; these were not supplied.
+- Fork changes are pushed to `main`. Pull Request to the instructor repository: https://github.com/atindeRR/SSED-ESE-Set-A/pull/256 (Sudhanshu Kumar, roll number 202401100300253, section AI-D).
 - Report: [SSED-ESE-Set-A-Report-Sudhanshu-Kumar.pdf](SSED-ESE-Set-A-Report-Sudhanshu-Kumar.pdf).
 - Machine-readable verification results: [artifacts/test-results.json](artifacts/test-results.json).
 - Live Kubernetes application screenshot: [artifacts/evidence/bookstore-kubernetes.png](artifacts/evidence/bookstore-kubernetes.png).
@@ -255,10 +255,10 @@ The React frontend is served by Nginx and proxies `/api`, `/health`, and `/metri
 | Browser application view | **PASS** | Live browser capture shows the loaded catalogue and demo-order buttons. |
 | Kubernetes deployment / PVC / Services | **PASS** | Kind cluster `kind-bookstore`, Kubernetes v1.36.1; frontend/backend 2/2 ready, PostgreSQL 1/1 ready, PVC Bound. |
 | Kubernetes catalogue, order, health and metrics | **PASS** | Verified through `kubectl port-forward` to the bookstore frontend service; health returned OK, seeded catalogue loaded, demo order returned an order ID, and `/metrics` exposed `http_requests_total`. |
-| Prometheus target and PromQL output | **PASS** | Prometheus target `bookstore-backend` was UP through the Kubernetes backend service port-forward. HTTP request-rate and status-code queries returned data. Backend process CPU returned data from `prom-client`. The container cAdvisor metric query returned no series because cAdvisor is not installed. |
-| Grafana dashboard and alert rule | **PASS** | Dashboard provisioned and captured with live series; alert rule `Bookstore HTTP 5xx rate above 5 percent` entered Firing after 18 controlled HTTP 500 responses. |
+| Prometheus target and PromQL output | **PASS** | Prometheus runs in the `monitoring` namespace and scrapes `backend.bookstore.svc.cluster.local:3000` and kubelet cAdvisor. The request-rate, status-code and container CPU queries returned data. |
+| Grafana dashboard and alert rule | **PASS** | Dashboard and alert provisioned from `monitoring/`; alert rule `Bookstore HTTP 5xx rate above 5 percent` became active after controlled HTTP 500 responses. |
 | Fork push | **PASS** | Changes pushed to `main` at commit `ad620ee`. |
-| Pull Request to instructor repository | **PENDING** | Not created; include name and roll number when opening it. |
+| Pull Request to instructor repository | **DONE** | https://github.com/atindeRR/SSED-ESE-Set-A/pull/256 |
 
 ## Reproduce the verified local deployment
 
@@ -271,15 +271,12 @@ The React frontend is served by Nginx and proxies `/api`, `/health`, and `/metri
 
 ## Kubernetes and monitoring setup notes
 
-The two images are published at the Docker Hub links above, and the Kubernetes Deployment manifests reference their `1.0.0` tags. For a new cluster, apply `k8s/00-namespace.yaml`, create the `bookstore-db` Secret with unique credentials, then apply the ConfigMap, PVC, database, backend, and frontend manifests. `k8s/02-secret.yaml` is a credential-free template and does not contain a usable password. Ingress requires an installed NGINX Ingress Controller; NodePort 30080 is also configured. The PVC requires a default StorageClass or a matching manually provisioned PV.
-
-The cluster Prometheus configuration is [prometheus/prometheus.yml](prometheus/prometheus.yml). For the verified local monitoring stack, run `kubectl --kubeconfig artifacts/kubeconfig port-forward -n bookstore service/backend 13000:3000`, then `docker compose -f docker-compose.monitoring.yml up -d`. Prometheus is at [http://localhost:9090](http://localhost:9090); Grafana is at [http://localhost:3001](http://localhost:3001). The Grafana provisioning files import the dashboard and alert automatically; the local dashboard allows anonymous Viewer access and the admin password remains in ignored `.env`. The alert expression requires more than 0.1 requests/second and a 5xx percentage above 5 for 2 minutes; no-data is treated as OK. The dashboard uses `process_cpu_user_seconds_total` for backend process CPU and `up` for backend scrape availability. The requested container CPU query requires cAdvisor, which was not available in this cluster.
-
+Prometheus and Grafana run inside the cluster in the `monitoring` namespace. Apply them with `kubectl apply -f monitoring/10-prometheus.yaml` and `kubectl apply -f monitoring/11-grafana.yaml`. The Prometheus configuration is in [prometheus/prometheus.yml](prometheus/prometheus.yml); it scrapes the backend Service and the kubelet cAdvisor endpoint. To open them locally run `kubectl port-forward -n monitoring service/prometheus 19090:9090` (http://localhost:19090) and `kubectl port-forward -n monitoring service/grafana 3001:3000` (http://localhost:3001). The dashboard (`monitoring/grafana-dashboard.json`) and the alert rule (`monitoring/grafana-alert.yaml`) are provisioned automatically. The alert fires when the 5xx percentage is above 5 for 2 minutes and traffic is above 0.1 requests/second; no-data is treated as OK.
 ## Assumptions and caveats
 
 - A NodePort and optional Ingress are both defined; NodePort works without an Ingress controller, while the Ingress host `bookstore.local` requires DNS/hosts mapping and an NGINX controller.
 - `k8s/02-secret.yaml` is a credential-free template. Create the actual Secret locally as described above; never commit real credentials.
 - The Kind cluster and kubeconfig are local lab resources; `artifacts/kubeconfig` and downloaded helper binaries are ignored by Git.
-- Local monitoring uses a port-forward to the deployed Kubernetes backend. The separate in-cluster Prometheus/Grafana image transfer was not needed for the verified local monitoring stack.
-- Container-level CPU series need cAdvisor. HPA CPU utilization requires metrics-server; the HPA resource is defined, but this Kind setup did not provide a metrics API.
-- The GitHub fork push is complete. The Pull Request to the instructor repository remains for the submitter to create.
+
+- HPA CPU utilization requires metrics-server; the HPA resource is defined, but this Kind setup did not provide a metrics API.
+- The GitHub fork push is complete and the Pull Request has been raised (#256).
