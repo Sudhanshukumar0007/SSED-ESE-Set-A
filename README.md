@@ -222,7 +222,7 @@ Best of Luck
 
 - Working repository: [https://github.com/Sudhanshukumar0007/SSED-ESE-Set-A](https://github.com/Sudhanshukumar0007/SSED-ESE-Set-A) (configured `origin` remote).
 - Fork changes are pushed to `main`. Required Pull Request to the instructor repository: **Not created**. Create it from [the working fork](https://github.com/Sudhanshukumar0007/SSED-ESE-Set-A) to [the instructor repository](https://github.com/atindeRR/SSED-ESE-Set-A). Include your name and roll number in the PR description; these were not supplied.
-- Report: [REPORT.docx](REPORT.docx).
+- Report: [SSED-ESE-Set-A-Report-Sudhanshu-Kumar.pdf](SSED-ESE-Set-A-Report-Sudhanshu-Kumar.pdf).
 - Machine-readable verification results: [artifacts/test-results.json](artifacts/test-results.json).
 - Live Kubernetes application screenshot: [artifacts/evidence/bookstore-kubernetes.png](artifacts/evidence/bookstore-kubernetes.png).
 - Grafana dashboard screenshot: [artifacts/evidence/grafana-dashboard.png](artifacts/evidence/grafana-dashboard.png).
